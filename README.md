@@ -1,2 +1,126 @@
 # Nexa
 IA
+src/App.jsx
+nexa-ia/
+├── package.json
+├── vite.config.js
+├── index.html
+└── src/
+    ├── main.jsx
+    └── App.jsx
+{
+  "name": "nexa-ia",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "vite": "^4.5.0"
+  }
+}
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+
+export default defineConfig({
+  plugins: [react()],
+});
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexa IA</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+import "./index.css";
+
+ReactDOM.createRoot(document.getElementById("root")).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
+import { useState } from "react";
+import "./App.css";
+
+export default function App() {
+  const [messages, setMessages] = useState([
+    { sender: "ia", text: "Olá 👋, eu sou a Nexa IA. Como posso ajudar você hoje?" },
+  ]);
+  const [input, setInput] = useState("");
+
+  const sendMessage = () => {
+    if (!input.trim()) return;
+    const newMsg = { sender: "user", text: input };
+    setMessages([...messages, newMsg]);
+    setInput("");
+
+    // Resposta simulada da IA
+    setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        { sender: "ia", text: "🤖 Esta é uma resposta simulada da IA." },
+      ]);
+    }, 600);
+  };
+
+  return (
+    <div className="bg-gray-900 text-white h-screen flex flex-col">
+      <div className="p-4 bg-gray-800 text-center font-bold border-b border-gray-700">
+        Nexa IA
+      </div>
+
+      <div className="flex-1 overflow-y-auto p-4 space-y-2">
+        {messages.map((msg, i) => (
+          <div
+            key={i}
+            className={`p-3 rounded-lg max-w-[70%] ${
+              msg.sender === "user" ? "bg-blue-600 ml-auto" : "bg-gray-700 mr-auto"
+            }`}
+          >
+            {msg.text}
+          </div>
+        ))}
+      </div>
+
+      <div className="p-4 flex gap-2 border-t border-gray-700">
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && sendMessage()}
+          placeholder="Digite sua mensagem..."
+          className="flex-1 px-3 py-2 rounded bg-gray-800 text-white outline-none"
+        />
+        <button
+          onClick={sendMessage}
+          className="px-4 py-2 bg-blue-600 rounded hover:bg-blue-500"
+        >
+          Enviar
+        </button>
+      </div>
+    </div>
+  );
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+https://github.com/SEU-USUARIO/nexa-iam
